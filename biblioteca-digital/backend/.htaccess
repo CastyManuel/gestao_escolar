@@ -1,0 +1,11 @@
+# Allow PHP sessions and CORS
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# Block direct access to uploads from backend
+<FilesMatch "\.(php)$">
+  SetHandler application/x-httpd-php
+</FilesMatch>
